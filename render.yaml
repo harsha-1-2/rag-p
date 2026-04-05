@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: rag-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: OLLAMA_URL
+        value: https://your-ollama-instance.com  # update this
+      - key: OLLAMA_MODEL
+        value: mistral
+      - key: EMBEDDING_MODEL
+        value: all-MiniLM-L6-v2
+      - key: DATA_DIR
+        value: data
+      - key: FAISS_INDEX_PATH
+        value: faiss.index
+      - key: FAISS_META_PATH
+        value: meta.pkl
